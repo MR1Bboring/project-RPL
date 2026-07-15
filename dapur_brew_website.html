@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAPUR BREW — Kopi Botolan Rumahan Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brown-dark: #2C1A0E;
+    --brown-mid: #5C3317;
+    --amber: #C8872A;
+    --amber-light: #E8A84A;
+    --cream: #F8F0E3;
+    --cream-dark: #EDE0C4;
+    --white: #FEFCF8;
+    --text-dark: #1A0F06;
+    --text-mid: #4A3020;
+    --text-light: #8A6040;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text-dark);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  /* === NAV === */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(248, 240, 227, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200, 135, 42, 0.2);
+    animation: slideDown 0.6s ease both;
+  }
+  @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: var(--brown-mid);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--amber); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+
+  .nav-cta {
+    background: var(--brown-mid);
+    color: var(--cream) !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    font-weight: 500 !important;
+    text-decoration: none;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--amber) !important; color: var(--white) !important; }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 50%, rgba(200, 135, 42, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Decorative grain */
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; opacity: 0.5;
+  }
+
+  .hero-text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 3rem 6rem 6rem;
+    position: relative; z-index: 1;
+    animation: fadeInLeft 0.9s ease 0.2s both;
+  }
+  @keyframes fadeInLeft { from { transform: translateX(-40px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--amber);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 1px;
+    width: fit-content;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--brown-dark);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.4rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--amber);
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    margin: 1.8rem 0 2.8rem;
+    max-width: 42ch;
+    font-weight: 300;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; }
+
+  .btn-primary {
+    background: var(--brown-mid);
+    color: var(--cream);
+    padding: 1rem 2.2rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none; cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--amber); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(92, 51, 23, 0.25); }
+
+  .btn-ghost {
+    color: var(--brown-mid);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border-bottom: 1px solid var(--amber);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--amber); }
+
+  .hero-stats {
+    display: flex; gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(92, 51, 23, 0.1);
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--amber);
+  }
+  .stat-label { font-size: 0.75rem; color: var(--text-light); margin-top: 0.2rem; letter-spacing: 0.05em; }
+
+  .hero-visual {
+    position: relative; overflow: hidden;
+    animation: fadeInRight 0.9s ease 0.3s both;
+  }
+  @keyframes fadeInRight { from { transform: translateX(40px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(200, 135, 42, 0.04) 40px,
+        rgba(200, 135, 42, 0.04) 42px
+      ),
+      linear-gradient(160deg, var(--brown-dark) 0%, var(--brown-mid) 60%, #3D2010 100%);
+  }
+
+  .hero-bottles {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .bottle {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0.8rem;
+    animation: floatBottle var(--delay, 3s) ease-in-out infinite alternate;
+  }
+  @keyframes floatBottle {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-12px); }
+  }
+
+  .bottle-svg {
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.4));
+    transition: transform 0.3s;
+  }
+  .bottle:hover .bottle-svg { transform: scale(1.05); }
+
+  .bottle-label-text {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  /* === SECTION BASE === */
+  section { padding: 7rem 6rem; }
+
+  .section-tag {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--brown-dark);
+    letter-spacing: -0.02em;
+  }
+  .section-title em { font-style: italic; color: var(--amber); }
+
+  /* === ABOUT / STORY === */
+  .about {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-image-area {
+    position: relative;
+    height: 500px;
+  }
+  .about-card {
+    position: absolute;
+    background: var(--cream);
+    border: 1px solid var(--cream-dark);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .about-card-main {
+    width: 75%; height: 380px;
+    top: 0; left: 0;
+    background: linear-gradient(135deg, var(--brown-mid), var(--brown-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem;
+  }
+  .about-card-accent {
+    width: 55%; height: 220px;
+    bottom: 0; right: 0;
+    background: var(--cream-dark);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.5rem;
+  }
+  .about-card-accent .big-num {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--amber);
+    line-height: 1;
+  }
+  .about-card-accent p { font-size: 0.75rem; color: var(--text-light); letter-spacing: 0.05em; }
+
+  .about-text .section-title { margin-bottom: 1.5rem; }
+
+  .about-text p {
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 300;
+  }
+
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 2rem;
+  }
+  .about-feat {
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    padding: 1rem;
+    background: var(--cream);
+    border-radius: 4px;
+  }
+  .about-feat-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .about-feat h4 { font-size: 0.85rem; font-weight: 500; color: var(--brown-mid); margin-bottom: 0.2rem; }
+  .about-feat p { font-size: 0.75rem; color: var(--text-light); line-height: 1.5; margin: 0; }
+
+  /* === PRODUCTS === */
+  .products { background: var(--cream); }
+  .products-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .product-card {
+    background: var(--white);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(92, 51, 23, 0.15);
+    border-color: var(--cream-dark);
+  }
+
+  .product-visual {
+    height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+
+  .product-visual.v1 { background: linear-gradient(135deg, #1A0F06, #3D2010); }
+  .product-visual.v2 { background: linear-gradient(135deg, #2C1A0E, #6B3F1A); }
+  .product-visual.v3 { background: linear-gradient(135deg, #3D2010, #C8872A); }
+
+  .product-emoji { font-size: 4.5rem; position: relative; z-index: 1; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3)); }
+
+  .product-info { padding: 1.6rem; }
+  .product-badge {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .product-name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--brown-dark);
+    margin-bottom: 0.5rem;
+  }
+  .product-desc {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+    font-weight: 300;
+  }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--cream-dark);
+  }
+  .product-price {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--amber);
+  }
+  .product-price span { font-size: 0.75rem; color: var(--text-light); font-family: var(--font-body); font-weight: 400; }
+  .btn-order {
+    background: var(--brown-mid);
+    color: var(--cream);
+    border: none;
+    padding: 0.55rem 1.2rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+    font-family: var(--font-body);
+  }
+  .btn-order:hover { background: var(--amber); }
+
+  /* FEATURED / HAMPERS */
+  .featured-card {
+    grid-column: span 3;
+    background: linear-gradient(100deg, var(--brown-dark) 0%, var(--brown-mid) 100%);
+    border-radius: 4px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    margin-top: 1rem;
+  }
+  .featured-text {
+    padding: 3rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .featured-text .product-badge { color: var(--amber-light); }
+  .featured-text .product-name { font-size: 1.8rem; color: var(--white); }
+  .featured-text .product-desc { color: rgba(255,255,255,0.6); }
+  .featured-price { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; color: var(--amber-light); margin-bottom: 1.5rem; }
+  .featured-visual {
+    display: flex; align-items: center; justify-content: center;
+    padding: 2rem; font-size: 8rem;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+  }
+
+  /* === PROSES === */
+  .process { background: var(--brown-dark); color: var(--cream); }
+  .process .section-tag { color: var(--amber-light); }
+  .process .section-title { color: var(--white); margin-bottom: 4rem; }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 2.5rem; left: calc(12.5% + 2rem); right: calc(12.5% + 2rem);
+    height: 1px;
+    background: linear-gradient(90deg, var(--amber), rgba(200,135,42,0.2));
+  }
+
+  .process-step {
+    text-align: center;
+    padding: 0 1.5rem;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .process-step:nth-child(1) { animation-delay: 0.1s; }
+  .process-step:nth-child(2) { animation-delay: 0.2s; }
+  .process-step:nth-child(3) { animation-delay: 0.3s; }
+  .process-step:nth-child(4) { animation-delay: 0.4s; }
+  @keyframes fadeInUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .step-num {
+    width: 5rem; height: 5rem;
+    border-radius: 50%;
+    background: var(--amber);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .step-icon { font-size: 1.8rem; margin-bottom: 1rem; margin-top: 1.5rem; }
+  .step-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+  .step-desc { font-size: 0.8rem; color: rgba(248, 240, 227, 0.6); line-height: 1.6; font-weight: 300; }
+
+  /* === TEAM === */
+  .team { background: var(--white); }
+  .team-header { text-align: center; margin-bottom: 4rem; }
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 900px; margin: 0 auto; }
+
+  .team-card1{
+    text-align: center;
+    padding: 2.5rem 2rem;
+    background: var(--cream);
+    border-radius: 4px;
+    transition: transform 0.3s;
+    grid-column: 2;
+  }
+  .team-card {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    background: var(--cream);
+    border-radius: 4px;
+    transition: transform 0.3s;
+  }
+  .team-card:hover { transform: translateY(-4px); }
+
+  .team-avatar {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    margin: 0 auto 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem;
+    border: 3px solid var(--amber);
+  }
+  .team-card:nth-child(1) .team-avatar { background: linear-gradient(135deg, var(--brown-mid), var(--brown-dark)); }
+  .team-card:nth-child(2) .team-avatar { background: linear-gradient(135deg, var(--amber), var(--brown-mid)); }
+  .team-card:nth-child(3) .team-avatar { background: linear-gradient(135deg, var(--brown-dark), var(--amber)); }
+
+  .team-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--brown-dark); margin-bottom: 0.3rem; }
+  .team-role { font-size: 0.75rem; color: var(--amber); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.8rem; }
+  .team-desc { font-size: 0.82rem; color: var(--text-light); line-height: 1.6; font-weight: 300; }
+
+  /* === ORDER / CTA === */
+  .order-section {
+    background: linear-gradient(135deg, var(--brown-mid) 0%, var(--brown-dark) 100%);
+    text-align: center;
+    padding: 7rem 6rem;
+    position: relative; overflow: hidden;
+  }
+  .order-section::before {
+    content: '☕';
+    position: absolute;
+    font-size: 30rem;
+    opacity: 0.03;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .order-section .section-tag { color: var(--amber-light); }
+  .order-section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: var(--white);
+    margin: 1rem 0 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .order-section h2 em { font-style: italic; color: var(--amber-light); }
+  .order-section p { color: rgba(248, 240, 227, 0.7); font-size: 1rem; max-width: 50ch; margin: 0 auto 2.5rem; line-height: 1.7; font-weight: 300; }
+
+  .order-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-wa {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: #25D366;
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-wa:hover { background: #20B858; transform: translateY(-2px); }
+  .btn-ig {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: linear-gradient(135deg, #833AB4, #E1306C, #F77737);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-ig:hover { opacity: 0.9; transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    border: 1px solid rgba(200, 135, 42, 0.5);
+    color: var(--cream);
+    padding: 1rem 2rem;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    background: transparent;
+    font-family: var(--font-body);
+  }
+  .btn-outline:hover { border-color: var(--amber); color: var(--amber-light); }
+
+  /* === FOOTER === */
+  footer {
+    background: var(--brown-dark);
+    color: var(--cream);
+    padding: 3rem 6rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+    border-top: 1px solid rgba(200, 135, 42, 0.15);
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--amber); }
+  .footer-tagline { font-size: 0.75rem; color: rgba(248, 240, 227, 0.4); margin-top: 0.3rem; letter-spacing: 0.05em; }
+  footer p { font-size: 0.75rem; color: rgba(248, 240, 227, 0.35); }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(28, 10, 2, 0.7);
+    backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 2.5rem;
+    max-width: 480px; width: 90%;
+    position: relative;
+    animation: modalIn 0.3s ease both;
+  }
+  @keyframes modalIn { from { transform: scale(0.9) translateY(20px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; font-size: 1.3rem;
+    cursor: pointer; color: var(--text-light);
+    width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; transition: background 0.2s;
+  }
+  .modal-close:hover { background: var(--cream); }
+  .modal h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--brown-dark); margin-bottom: 0.5rem;
+  }
+  .modal p { font-size: 0.85rem; color: var(--text-light); margin-bottom: 1.5rem; line-height: 1.6; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-mid); display: block; margin-bottom: 0.4rem; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.8rem 1rem;
+    border: 1px solid var(--cream-dark);
+    border-radius: 2px;
+    font-family: var(--font-body); font-size: 0.9rem;
+    color: var(--text-dark);
+    background: var(--cream);
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--amber); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .modal .btn-primary { width: 100%; text-align: center; padding: 1rem; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-text { padding: 5rem 1.5rem 2rem; }
+    .hero-visual { height: 350px; }
+    .about { grid-template-columns: 1fr; }
+    .about-image-area { height: 300px; }
+    .products-grid { grid-template-columns: 1fr; }
+    .featured-card { grid-column: span 1; grid-template-columns: 1fr; }
+    .featured-visual { display: none; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .process-steps::before { display: none; }
+    .team-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; padding: 2.5rem 1.5rem; }
+    .order-section { padding: 5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DAPUR<span>BREW</span></div>
+  <ul class="nav-links">
+    <li><a href="#produk">Produk</a></li>
+    <li><a href="#tentang">Tentang Kami</a></li>
+    <li><a href="#proses">Proses</a></li>
+    <li><a href="#tim">Tim</a></li>
+    <li><a href="#pesan" class="nav-cta">Pesan Sekarang</a></li>
+    <li><a href="dapur_brew_admin.html" class="nav-cta">Login</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">☕ Kopi Rumahan Artisanal</div>
+    <h1 class="hero-title">
+      DAPUR
+      <em>BREW</em>
+    </h1>
+    <p class="hero-subtitle">
+      Kopi botolan premium buatan tangan, dari biji kopi pilihan Nusantara. 
+      Diseduh dengan penuh cinta langsung dari dapur kami ke meja kamu.
+    </p>
+    <div class="hero-actions">
+      <a href="#produk" class="btn-primary">Lihat Produk</a>
+      <a href="#tentang" class="btn-ghost">Cerita Kami →</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Varian Rasa</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Biji Kopi Lokal</div>
+      </div>
+      <div>
+        <div class="stat-num">0</div>
+        <div class="stat-label">Pengawet Kimia</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-bottles">
+
+      <!-- Bottle 1: Original -->
+      <div class="bottle" style="--delay: 3.5s; margin-top: 30px;">
+        <svg class="bottle-svg" width="80" height="200" viewBox="0 0 80 200" fill="none">
+          <rect x="28" y="8" width="24" height="10" rx="3" fill="#1A0F06"/>
+          <path d="M25 18 Q20 25 18 35 L18 165 Q18 175 40 175 Q62 175 62 165 L62 35 Q60 25 55 18 Z" fill="#1A0F06"/>
+          <rect x="30" y="40" width="20" height="90" rx="2" fill="rgba(255,255,255,0.06)"/>
+          <text x="40" y="92" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="6" font-family="serif" font-weight="bold">DAPUR</text>
+          <text x="40" y="100" text-anchor="middle" fill="#C8872A" font-size="5" font-family="serif">BREW</text>
+          <text x="40" y="110" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="4.5">ORIGINAL</text>
+          <ellipse cx="40" cy="175" rx="22" ry="4" fill="rgba(0,0,0,0.3)"/>
+        </svg>
+        <div class="bottle-label-text">Cold Brew<br>Original</div>
+      </div>
+
+      <!-- Bottle 2: Susu (center, bigger) -->
+      <div class="bottle" style="--delay: 3s;">
+        <svg class="bottle-svg" width="95" height="230" viewBox="0 0 95 230" fill="none">
+          <rect x="33" y="8" width="29" height="12" rx="3" fill="#3D2010"/>
+          <path d="M30 20 Q24 28 22 40 L22 188 Q22 200 47.5 200 Q73 200 73 188 L73 40 Q71 28 65 20 Z" fill="#3D2010"/>
+          <path d="M30 20 Q24 28 22 40 L22 130 Q22 130 47.5 135 Q73 130 73 130 L73 40 Q71 28 65 20 Z" fill="#5C3317" opacity="0.4"/>
+          <rect x="35" y="48" width="25" height="100" rx="2" fill="rgba(255,255,255,0.07)"/>
+          <text x="47.5" y="100" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="7" font-family="serif" font-weight="bold">DAPUR</text>
+          <text x="47.5" y="110" text-anchor="middle" fill="#E8A84A" font-size="6" font-family="serif">BREW</text>
+          <text x="47.5" y="122" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="5">SUSU SEGAR</text>
+          <ellipse cx="47.5" cy="200" rx="26" ry="5" fill="rgba(0,0,0,0.3)"/>
+        </svg>
+        <div class="bottle-label-text">Cold Brew<br>Susu Segar</div>
+      </div>
+
+      <!-- Bottle 3: Gula Aren -->
+      <div class="bottle" style="--delay: 4s; margin-top: 20px;">
+        <svg class="bottle-svg" width="80" height="200" viewBox="0 0 80 200" fill="none">
+          <rect x="28" y="8" width="24" height="10" rx="3" fill="#7A3B10"/>
+          <path d="M25 18 Q20 25 18 35 L18 165 Q18 175 40 175 Q62 175 62 165 L62 35 Q60 25 55 18 Z" fill="#7A3B10"/>
+          <path d="M18 100 L18 165 Q18 175 40 175 Q62 175 62 165 L62 100 Z" fill="#C8872A" opacity="0.5"/>
+          <rect x="30" y="40" width="20" height="90" rx="2" fill="rgba(255,255,255,0.07)"/>
+          <text x="40" y="90" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="6" font-family="serif" font-weight="bold">DAPUR</text>
+          <text x="40" y="99" text-anchor="middle" fill="#FFD580" font-size="5" font-family="serif">BREW</text>
+          <text x="40" y="108" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="4">GULA AREN</text>
+          <ellipse cx="40" cy="175" rx="22" ry="4" fill="rgba(0,0,0,0.3)"/>
+        </svg>
+        <div class="bottle-label-text">Kopi<br>Gula Aren</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="tentang">
+  <div class="about-image-area">
+    <div class="about-card about-card-main">☕</div>
+    <div class="about-card about-card-accent">
+      <div class="big-num">100%</div>
+      <p>Biji Kopi Nusantara</p>
+      <p style="font-size:0.65rem; margin-top:0.3rem;">Tanpa Pengawet Kimia</p>
+    </div>
+  </div>
+  <div class="about-text">
+    <div class="section-tag">Cerita Kami</div>
+    <h2 class="section-title">Kopi Terbaik<br>Lahir dari <em>Dapur Rumah</em></h2>
+    <p>DAPUR BREW lahir dari kecintaan tiga sahabat terhadap kopi. Kami percaya bahwa kopi terenak tidak selalu harus datang dari kafe mahal — cukup dari biji kopi yang tepat, resep yang pas, dan cinta yang tulus.</p>
+    <p>Kami memproduksi kopi botolan secara artisanal dalam jumlah terbatas di setiap batch, memastikan setiap botol memiliki kualitas terjaga dan rasa yang konsisten. Setiap tegukan membawa kamu lebih dekat ke kebun kopi Nusantara.</p>
+    <div class="about-features">
+      <div class="about-feat">
+        <div class="about-feat-icon">🌱</div>
+        <div>
+          <h4>Biji Kopi Lokal Pilihan</h4>
+          <p>Kopi Arabica & Robusta terbaik dari petani lokal Jawa Barat</p>
+        </div>
+      </div>
+      <div class="about-feat">
+        <div class="about-feat-icon">🧊</div>
+        <div>
+          <h4>Cold Brew 16 Jam</h4>
+          <p>Proses seduh dingin untuk rasa yang lebih halus dan rendah asam</p>
+        </div>
+      </div>
+      <div class="about-feat">
+        <div class="about-feat-icon">🍃</div>
+        <div>
+          <h4>Tanpa Pengawet</h4>
+          <p>100% alami, bebas bahan kimia tambahan, fresh setiap batch</p>
+        </div>
+      </div>
+      <div class="about-feat">
+        <div class="about-feat-icon">📦</div>
+        <div>
+          <h4>Kemasan Eco-Friendly</h4>
+          <p>Botol kaca daur ulang yang cantik dan ramah lingkungan</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="produk">
+  <div class="products-header">
+    <div class="section-tag">Menu Pilihan</div>
+    <h2 class="section-title">Varian Produk <em>Kami</em></h2>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card" onclick="openModal('Cold Brew Original','Rp 18.000')">
+      <div class="product-visual v1"><div class="product-emoji">☕</div></div>
+      <div class="product-info">
+        <div class="product-badge">Best Seller</div>
+        <h3 class="product-name">Cold Brew Original</h3>
+        <p class="product-desc">Kopi murni tanpa tambahan apapun. Rasakan keaslian cita rasa biji kopi Arabica Jawa Barat yang bold dan clean finish. Untuk kamu yang paham kopi.</p>
+        <div class="product-footer">
+          <div class="product-price">Rp 18rb <span>/ 250ml</span></div>
+          <button class="btn-order" onclick="event.stopPropagation(); openModal('Cold Brew Original','Rp 18.000')">Pesan</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" onclick="openModal('Cold Brew Susu Segar','Rp 22.000')">
+      <div class="product-visual v2"><div class="product-emoji">🥛</div></div>
+      <div class="product-info">
+        <div class="product-badge">Paling Favorit</div>
+        <h3 class="product-name">Cold Brew Susu Segar</h3>
+        <p class="product-desc">Perpaduan sempurna cold brew kuat dengan susu segar pilihan. Creamy, sedikit manis, dan menyegarkan. Cocok untuk semua kalangan pecinta kopi susu.</p>
+        <div class="product-footer">
+          <div class="product-price">Rp 22rb <span>/ 250ml</span></div>
+          <button class="btn-order" onclick="event.stopPropagation(); openModal('Cold Brew Susu Segar','Rp 22.000')">Pesan</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" onclick="openModal('Kopi Gula Aren','Rp 25.000')">
+      <div class="product-visual v3"><div class="product-emoji">🍯</div></div>
+      <div class="product-info">
+        <div class="product-badge">New Arrival</div>
+        <h3 class="product-name">Kopi Gula Aren</h3>
+        <p class="product-desc">Cold brew kopi Robusta dipadukan gula aren asli Jawa Barat. Manis alami dengan aroma karamel yang khas. Si primadona baru yang bikin nagih!</p>
+        <div class="product-footer">
+          <div class="product-price">Rp 25rb <span>/ 250ml</span></div>
+          <button class="btn-order" onclick="event.stopPropagation(); openModal('Kopi Gula Aren','Rp 25.000')">Pesan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HAMPERS FEATURED -->
+    <div class="featured-card">
+      <div class="featured-text">
+        <div class="product-badge">🎁 Edisi Spesial</div>
+        <h3 class="product-name">Hampers Box DAPUR BREW</h3>
+        <p class="product-desc">6 botol kopi pilihan dalam box eksklusif cantik. Cocok untuk hadiah ulang tahun, lebaran, atau corporate gift. Custom label tersedia!</p>
+        <div class="featured-price">Rp 135.000 <span style="font-size:0.9rem; color: rgba(255,255,255,0.5); font-family: var(--font-body);">/ 6 botol</span></div>
+        <button class="btn-primary" onclick="openModal('Hampers Box (6 botol)','Rp 135.000')">Pesan Hampers →</button>
+      </div>
+      <div class="featured-visual">🎁</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="proses">
+  <div class="section-tag">Cara Kami Berkerja</div>
+  <h2 class="section-title">Dari <em>Biji</em> ke Botol<br>Penuh Perhatian</h2>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-icon">🌿</div>
+      <h4 class="step-title">Seleksi Biji Kopi</h4>
+      <p class="step-desc">Memilih biji kopi Arabica & Robusta terbaik langsung dari petani lokal terpercaya di Jawa Barat</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-icon">☕</div>
+      <h4 class="step-title">Roasting Sempurna</h4>
+      <p class="step-desc">Proses roasting medium-dark untuk memunculkan karakter rasa terbaik tanpa kehilangan nuansa alami biji kopi</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-icon">🧊</div>
+      <h4 class="step-title">Cold Brew 16 Jam</h4>
+      <p class="step-desc">Proses seduh dingin selama 16 jam menghasilkan kopi yang lebih halus, rendah asam, dan kaya rasa tanpa kepahitan</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-icon">📦</div>
+      <h4 class="step-title">Packaging & QC</h4>
+      <p class="step-desc">Setiap botol melewati quality control ketat sebelum dikemas rapi dan siap dikirim langsung ke tangan kamu</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="tim">
+  <div class="team-header">
+    <div class="section-tag">Di Balik Layar</div>
+    <h2 class="section-title">Tim <em>Kami</em></h2>
+    <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 1rem; font-weight: 300;">Tiga orang dengan satu misi: membawa kopi terbaik ke mejamu</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">👨‍💼</div>
+      <h3 class="team-name">Ibda Muhafid romdoni</h3>
+      <div class="team-role">Product Manager</div>
+      <p class="team-desc">Otak di balik visi DAPUR BREW. Mengurus strategi bisnis, branding, dan memastikan setiap keputusan berpusat pada kepuasan pelanggan.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">👨‍🍳</div>
+      <h3 class="team-name">Asep Saepul</h3>
+      <div class="team-role">lead Developer</div>
+      <p class="team-desc">Maestro dapur kami. Bertanggung jawab atas setiap resep, proses produksi, dan memastikan setiap botol memenuhi standar kualitas tertinggi.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">👨‍💻</div>
+      <h3 class="team-name">Repi Saepul Milah</h3>
+      <div class="team-role">UX Disagner</div>
+      <p class="team-desc">Memastikan pesananmu tiba tepat waktu, mengelola konten media sosial, dan menjadi jembatan antara DAPUR BREW dan komunitas pelanggan.</p>
+    </div>
+    <div class="team-card1">
+      <div class="team-avatar">👨‍💻</div>
+      <h3 class="team-name">Candra Nugraha</h3>
+      <div class="team-role">Scrum Master</div>
+      <p class="team-desc">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Molestiae dolor odio perferendis aspernatur</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER CTA -->
+<section class="order-section" id="pesan">
+  <div class="section-tag">Yuk, Pesan Sekarang!</div>
+  <h2>Siap Merasakan Kopi<br><em>Terbaik dari Dapur Kami?</em></h2>
+  <p>Pre-order sekarang lewat WhatsApp atau Instagram kami. Pengiriman area Bandung & sekitarnya, atau bisa COD untuk area Soreang dan sekitarnya.</p>
+  <div class="order-actions">
+    <a href="https://wa.me/6281234567890?text=Halo%20DAPUR%20BREW!%20Saya%20mau%20pesan%20kopi%20botolan." class="btn-wa" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp Kami
+    </a>
+    <a href="https://instagram.com/dapurbrew" class="btn-ig" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Instagram
+    </a>
+    <button class="btn-outline" onclick="openModal('Paket Pilihan','')">
+      📋 Isi Form Pesanan
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">DAPUR<span>BREW</span></div>
+    <div class="footer-tagline">Dibuat dengan cinta • Diseduh dengan passion</div>
+  </div>
+  <p>© 2026 DAPUR BREW. All rights reserved.<br>Soreang, Jawa Barat, Indonesia 🇮🇩</p>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>☕ Form Pesanan</h3>
+    <p>Isi form di bawah ini dan kami akan segera menghubungi kamu via WhatsApp untuk konfirmasi pesanan.</p>
+    <div class="form-group">
+      <label>Produk yang dipesan</label>
+      <select id="modalProduct">
+        <option value="Cold Brew Original (250ml) - Rp 18.000">Cold Brew Original (250ml) — Rp 18.000</option>
+        <option value="Cold Brew Susu Segar (250ml) - Rp 22.000">Cold Brew Susu Segar (250ml) — Rp 22.000</option>
+        <option value="Kopi Gula Aren (250ml) - Rp 25.000">Kopi Gula Aren (250ml) — Rp 25.000</option>
+        <option value="Paket Trio (3 botol mix) - Rp 60.000">Paket Trio (3 botol) — Rp 60.000</option>
+        <option value="Hampers Box (6 botol) - Rp 135.000">Hampers Box (6 botol) — Rp 135.000</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="modalName" placeholder="Nama kamu">
+      </div>
+      <div class="form-group">
+        <label>Jumlah</label>
+        <input type="number" id="modalQty" placeholder="1" min="1" value="1">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Nomor WhatsApp</label>
+      <input type="tel" id="modalPhone" placeholder="08xxxxxxxxxx">
+    </div>
+    <div class="form-group">
+      <label>Alamat Pengiriman</label>
+      <textarea id="modalAddr" rows="2" placeholder="Alamat lengkap kamu..."></textarea>
+    </div>
+    <button class="btn-primary" onclick="sendOrder()">Kirim Pesanan via WhatsApp →</button>
+  </div>
+</div>
+
+<script>
+  function openModal(product, price) {
+    document.getElementById('orderModal').classList.add('active');
+    const sel = document.getElementById('modalProduct');
+    for (let opt of sel.options) {
+      if (opt.value.includes(product.split(' ')[0])) { sel.value = opt.value; break; }
+    }
+  }
+
+  function closeModal() {
+    document.getElementById('orderModal').classList.remove('active');
+  }
+
+  function sendOrder() {
+    const name = document.getElementById('modalName').value;
+    const product = document.getElementById('modalProduct').value;
+    const qty = document.getElementById('modalQty').value;
+    const phone = document.getElementById('modalPhone').value;
+    const addr = document.getElementById('modalAddr').value;
+
+    if (!name || !phone) { alert('Mohon isi nama dan nomor WhatsApp dulu ya!'); return; }
+
+    const msg = `Halo DAPUR BREW! 😊\n\nSaya ingin memesan:\n📦 *${product}*\n🔢 Jumlah: ${qty} botol\n👤 Nama: ${name}\n📍 Alamat: ${addr || '-'}\n\nMohon konfirmasinya ya! Terima kasih 🙏`;
+    const waUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, '_blank');
+    closeModal();
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Intersection Observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .team-card, .process-step').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

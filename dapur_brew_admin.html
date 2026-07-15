@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — DAPUR BREW</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --brown-dark:   #1C0F07;
+  --brown-mid:    #5C3317;
+  --amber:        #C8872A;
+  --amber-light:  #E8A84A;
+  --cream:        #F8F0E3;
+  --cream-dk:     #EDE0C4;
+  --white:        #FEFCF8;
+  --sidebar-bg:   #140B04;
+  --sidebar-w:    260px;
+  --green:        #2A9D5C;
+  --red:          #C0392B;
+  --blue:         #2471A3;
+  --text-dark:    #1A0F06;
+  --text-mid:     #4A3020;
+  --text-light:   #8A6040;
+  --border:       rgba(200,135,42,0.15);
+  --font-d: 'Playfair Display', serif;
+  --font-b: 'DM Sans', sans-serif;
+}
+
+body { font-family: var(--font-b); background: #F0E8D5; overflow-x: hidden; }
+
+/* ═══════════════════════════════
+   LOGIN PAGE
+═══════════════════════════════ */
+#loginPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  background: var(--brown-dark);
+  position: relative;
+}
+
+.login-art {
+  flex: 1;
+  background: linear-gradient(160deg, var(--brown-mid) 0%, #3D1F0A 50%, var(--brown-dark) 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 3rem;
+}
+
+/* Animated coffee rings */
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(200,135,42,0.12);
+  animation: expandRing 6s ease-out infinite;
+}
+.ring:nth-child(1) { width: 200px; height: 200px; animation-delay: 0s; }
+.ring:nth-child(2) { width: 350px; height: 350px; animation-delay: 1s; }
+.ring:nth-child(3) { width: 500px; height: 500px; animation-delay: 2s; }
+.ring:nth-child(4) { width: 650px; height: 650px; animation-delay: 3s; }
+@keyframes expandRing {
+  0%   { transform: scale(0.6); opacity: 0; }
+  50%  { opacity: 1; }
+  100% { transform: scale(1.2); opacity: 0; }
+}
+
+.login-art-content { position: relative; z-index: 1; text-align: center; }
+.login-art-icon { font-size: 5rem; margin-bottom: 1.5rem; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.4)); }
+.login-art h1 {
+  font-family: var(--font-d); font-size: 3rem; font-weight: 900;
+  color: var(--white); letter-spacing: -0.03em; line-height: 1;
+}
+.login-art h1 span { color: var(--amber); }
+.login-art p { color: rgba(248,240,227,0.5); font-size: 0.85rem; margin-top: 0.8rem; letter-spacing: 0.05em; }
+
+.login-art-badges {
+  display: flex; gap: 1rem; justify-content: center; margin-top: 3rem; flex-wrap: wrap;
+}
+.l-badge {
+  background: rgba(200,135,42,0.1);
+  border: 1px solid rgba(200,135,42,0.2);
+  border-radius: 2rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem; color: rgba(248,240,227,0.6);
+}
+
+/* Login form panel */
+.login-panel {
+  width: 480px; flex-shrink: 0;
+  background: var(--white);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 4rem 3.5rem;
+}
+
+.login-logo { margin-bottom: 2.5rem; text-align: center; }
+.login-logo .badge {
+  display: inline-block;
+  background: var(--brown-dark);
+  color: var(--amber);
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 0.3rem 0.9rem; border-radius: 1rem;
+  margin-bottom: 1rem;
+}
+.login-logo h2 { font-family: var(--font-d); font-size: 1.8rem; color: var(--brown-dark); font-weight: 700; }
+.login-logo p { color: var(--text-light); font-size: 0.82rem; margin-top: 0.3rem; }
+
+.form-field { width: 100%; margin-bottom: 1.2rem; }
+.form-field label {
+  display: block; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-mid); margin-bottom: 0.5rem;
+}
+.field-wrap { position: relative; }
+.field-wrap input {
+  width: 100%; padding: 0.85rem 1rem 0.85rem 2.8rem;
+  border: 1.5px solid var(--cream-dk);
+  border-radius: 3px; font-family: var(--font-b);
+  font-size: 0.92rem; color: var(--text-dark);
+  background: var(--cream); outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.field-wrap input:focus { border-color: var(--amber); background: var(--white); }
+.field-icon {
+  position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%);
+  font-size: 1rem; pointer-events: none; opacity: 0.5;
+}
+.toggle-pw {
+  position: absolute; right: 0.9rem; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; font-size: 1rem; opacity: 0.4;
+  transition: opacity 0.2s;
+}
+.toggle-pw:hover { opacity: 0.8; }
+
+.login-hint {
+  background: rgba(200,135,42,0.08);
+  border: 1px solid rgba(200,135,42,0.2);
+  border-radius: 3px; padding: 0.8rem 1rem;
+  margin-bottom: 1.5rem; font-size: 0.78rem; color: var(--text-mid);
+  line-height: 1.6;
+}
+.login-hint strong { color: var(--amber); }
+
+.error-msg {
+  background: rgba(192,57,43,0.08);
+  border: 1px solid rgba(192,57,43,0.25);
+  border-radius: 3px; padding: 0.7rem 1rem;
+  color: var(--red); font-size: 0.8rem;
+  display: none; margin-bottom: 1rem;
+}
+.error-msg.show { display: block; animation: shake 0.3s ease; }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.btn-login {
+  width: 100%; padding: 1rem;
+  background: var(--brown-mid); color: var(--cream);
+  border: none; border-radius: 3px; cursor: pointer;
+  font-family: var(--font-b); font-size: 0.85rem;
+  font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: all 0.25s; position: relative; overflow: hidden;
+}
+.btn-login:hover { background: var(--amber); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(92,51,23,0.25); }
+.btn-login:active { transform: translateY(0); }
+
+.login-footer { margin-top: 2rem; text-align: center; }
+.login-footer a { color: var(--amber); text-decoration: none; font-size: 0.8rem; }
+.login-footer a:hover { text-decoration: underline; }
+
+/* Loading spinner */
+.spinner { display: inline-block; width: 1rem; height: 1rem; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ═══════════════════════════════
+   DASHBOARD PAGE
+═══════════════════════════════ */
+#dashboardPage { display: none; min-height: 100vh; }
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--sidebar-bg);
+  display: flex; flex-direction: column;
+  z-index: 50; overflow: hidden;
+}
+
+.sidebar-head {
+  padding: 1.8rem 1.5rem 1.5rem;
+  border-bottom: 1px solid rgba(200,135,42,0.1);
+  flex-shrink: 0;
+}
+.sidebar-logo {
+  font-family: var(--font-d); font-size: 1.3rem; font-weight: 900;
+  color: var(--white); letter-spacing: -0.02em;
+}
+.sidebar-logo span { color: var(--amber); }
+.sidebar-sub { font-size: 0.65rem; color: rgba(248,240,227,0.3); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.2rem; }
+
+.sidebar-user {
+  margin: 1.2rem 1.2rem 0;
+  padding: 0.8rem 1rem;
+  background: rgba(200,135,42,0.08);
+  border: 1px solid rgba(200,135,42,0.12);
+  border-radius: 4px;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.user-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--amber);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.user-name { font-size: 0.82rem; font-weight: 600; color: var(--white); }
+.user-role { font-size: 0.68rem; color: rgba(248,240,227,0.4); margin-top: 0.1rem; }
+
+.sidebar-nav { flex: 1; padding: 1.2rem 0.8rem; overflow-y: auto; }
+.nav-section-title {
+  font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(248,240,227,0.25); padding: 0 0.8rem; margin: 1.2rem 0 0.5rem;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 0.7rem 0.9rem; border-radius: 4px;
+  color: rgba(248,240,227,0.5);
+  cursor: pointer; margin-bottom: 0.2rem;
+  transition: all 0.2s; font-size: 0.85rem; font-weight: 400;
+  position: relative;
+}
+.nav-item:hover { background: rgba(200,135,42,0.08); color: var(--cream); }
+.nav-item.active {
+  background: rgba(200,135,42,0.15);
+  color: var(--amber);
+  font-weight: 500;
+}
+.nav-item.active::before {
+  content: '';
+  position: absolute; left: 0; top: 20%; bottom: 20%;
+  width: 3px; background: var(--amber); border-radius: 0 2px 2px 0;
+}
+.nav-icon { font-size: 1rem; width: 1.2rem; text-align: center; flex-shrink: 0; }
+.nav-badge {
+  margin-left: auto; background: var(--amber); color: var(--brown-dark);
+  font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.45rem;
+  border-radius: 10px; min-width: 1.3rem; text-align: center;
+}
+
+.sidebar-footer {
+  padding: 1rem 0.8rem;
+  border-top: 1px solid rgba(200,135,42,0.1);
+  flex-shrink: 0;
+}
+.btn-logout {
+  width: 100%; display: flex; align-items: center; gap: 0.7rem;
+  padding: 0.7rem 0.9rem; border-radius: 4px;
+  background: rgba(192,57,43,0.1); border: 1px solid rgba(192,57,43,0.15);
+  color: rgba(192,57,43,0.8); cursor: pointer; font-family: var(--font-b);
+  font-size: 0.82rem; font-weight: 500; transition: all 0.2s;
+}
+.btn-logout:hover { background: rgba(192,57,43,0.2); color: var(--red); }
+
+/* MAIN CONTENT */
+.main {
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+}
+
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 40;
+  flex-shrink: 0;
+}
+.topbar-title h1 { font-family: var(--font-d); font-size: 1.4rem; color: var(--brown-dark); font-weight: 700; }
+.topbar-title p { font-size: 0.75rem; color: var(--text-light); margin-top: 0.1rem; }
+
+.topbar-right { display: flex; align-items: center; gap: 1rem; }
+.topbar-date { font-size: 0.78rem; color: var(--text-light); }
+
+.notif-btn {
+  position: relative; background: var(--cream); border: 1px solid var(--border);
+  border-radius: 4px; width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1rem; transition: background 0.2s;
+}
+.notif-btn:hover { background: var(--cream-dk); }
+.notif-dot {
+  position: absolute; top: 6px; right: 6px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--red); border: 2px solid var(--white);
+}
+
+.content { flex: 1; padding: 2rem; }
+
+/* PAGE PANELS */
+.page-panel { display: none; }
+.page-panel.active { display: block; animation: panelIn 0.3s ease both; }
+@keyframes panelIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* STAT CARDS */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-bottom: 2rem; }
+.stat-card {
+  background: var(--white); border-radius: 6px;
+  padding: 1.5rem 1.3rem;
+  border: 1px solid var(--border);
+  position: relative; overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(92,51,23,0.1); }
+.stat-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+}
+.stat-card.s1::before { background: var(--amber); }
+.stat-card.s2::before { background: var(--green); }
+.stat-card.s3::before { background: var(--blue); }
+.stat-card.s4::before { background: var(--red); }
+
+.stat-icon {
+  width: 40px; height: 40px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; margin-bottom: 1rem;
+}
+.s1 .stat-icon { background: rgba(200,135,42,0.1); }
+.s2 .stat-icon { background: rgba(42,157,92,0.1); }
+.s3 .stat-icon { background: rgba(36,113,163,0.1); }
+.s4 .stat-icon { background: rgba(192,57,43,0.1); }
+
+.stat-val {
+  font-family: var(--font-d); font-size: 1.8rem; font-weight: 700;
+  color: var(--brown-dark); line-height: 1;
+}
+.stat-label { font-size: 0.75rem; color: var(--text-light); margin-top: 0.3rem; }
+.stat-trend {
+  position: absolute; top: 1.3rem; right: 1.3rem;
+  font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.5rem;
+  border-radius: 1rem;
+}
+.trend-up { background: rgba(42,157,92,0.1); color: var(--green); }
+.trend-dn { background: rgba(192,57,43,0.1); color: var(--red); }
+
+/* GRID LAYOUT */
+.dash-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+.dash-card {
+  background: var(--white); border-radius: 6px;
+  border: 1px solid var(--border); overflow: hidden;
+}
+.dash-card-head {
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.dash-card-head h3 { font-size: 0.9rem; font-weight: 600; color: var(--brown-dark); }
+.dash-card-head .view-all {
+  font-size: 0.75rem; color: var(--amber); cursor: pointer;
+  text-decoration: none; transition: opacity 0.2s;
+}
+.dash-card-head .view-all:hover { opacity: 0.7; }
+.dash-card-body { padding: 1.2rem 1.5rem; }
+
+/* ORDER TABLE (mini) */
+.mini-table { width: 100%; border-collapse: collapse; }
+.mini-table th {
+  font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-light); font-weight: 600;
+  padding: 0 0.8rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.mini-table td {
+  padding: 0.8rem;
+  font-size: 0.83rem; color: var(--text-mid);
+  border-bottom: 1px solid rgba(237,224,196,0.5);
+}
+.mini-table tr:last-child td { border-bottom: none; }
+.mini-table tr:hover td { background: rgba(248,240,227,0.5); }
+
+.status-pill {
+  display: inline-block; padding: 0.2rem 0.6rem;
+  border-radius: 1rem; font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.s-new { background: rgba(200,135,42,0.12); color: var(--amber); }
+.s-process { background: rgba(36,113,163,0.12); color: var(--blue); }
+.s-done { background: rgba(42,157,92,0.12); color: var(--green); }
+.s-cancel { background: rgba(192,57,43,0.1); color: var(--red); }
+
+/* PRODUCT STOCK */
+.stock-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.7rem 0; border-bottom: 1px solid rgba(237,224,196,0.5);
+}
+.stock-item:last-child { border-bottom: none; }
+.stock-emoji { font-size: 1.5rem; width: 2.5rem; text-align: center; flex-shrink: 0; }
+.stock-info { flex: 1; }
+.stock-name { font-size: 0.85rem; font-weight: 500; color: var(--brown-dark); }
+.stock-bar-wrap { height: 5px; background: var(--cream-dk); border-radius: 10px; margin-top: 0.4rem; overflow: hidden; }
+.stock-bar { height: 100%; border-radius: 10px; transition: width 1s ease; }
+.stock-count { font-size: 0.75rem; font-weight: 600; color: var(--text-light); flex-shrink: 0; }
+
+/* CHART BARS */
+.chart-wrap { padding: 0.5rem 0; }
+.chart-bars { display: flex; align-items: flex-end; gap: 0.5rem; height: 140px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+.bar-fill {
+  width: 100%; border-radius: 3px 3px 0 0;
+  background: linear-gradient(to top, var(--amber), var(--amber-light));
+  transition: height 1s ease;
+  position: relative; cursor: pointer;
+}
+.bar-fill:hover::after {
+  content: attr(data-val);
+  position: absolute; top: -1.8rem; left: 50%; transform: translateX(-50%);
+  background: var(--brown-dark); color: var(--amber);
+  font-size: 0.65rem; padding: 0.15rem 0.4rem; border-radius: 3px;
+  white-space: nowrap; font-family: var(--font-b); font-weight: 600;
+}
+.bar-label { font-size: 0.65rem; color: var(--text-light); }
+
+/* ── FULL PAGES ── */
+
+/* ORDERS PAGE */
+.page-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;
+}
+.search-box {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 4px; padding: 0.6rem 1rem;
+  flex: 1; max-width: 320px;
+}
+.search-box input {
+  border: none; background: none; font-family: var(--font-b);
+  font-size: 0.85rem; color: var(--text-dark); outline: none; width: 100%;
+}
+.filter-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.f-tab {
+  padding: 0.5rem 1rem; border-radius: 3px;
+  font-size: 0.75rem; font-weight: 500; cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--white); color: var(--text-mid);
+  transition: all 0.2s;
+}
+.f-tab.active { background: var(--brown-mid); color: var(--cream); border-color: var(--brown-mid); }
+.f-tab:hover:not(.active) { border-color: var(--amber); color: var(--amber); }
+
+.table-wrap { background: var(--white); border-radius: 6px; border: 1px solid var(--border); overflow: hidden; }
+.full-table { width: 100%; border-collapse: collapse; }
+.full-table thead { background: rgba(248,240,227,0.8); }
+.full-table th {
+  padding: 1rem 1.2rem; text-align: left;
+  font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-light); font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+.full-table td {
+  padding: 1rem 1.2rem; font-size: 0.84rem; color: var(--text-mid);
+  border-bottom: 1px solid rgba(237,224,196,0.5);
+  vertical-align: middle;
+}
+.full-table tr:last-child td { border-bottom: none; }
+.full-table tr:hover td { background: rgba(248,240,227,0.4); }
+
+.action-btn {
+  padding: 0.3rem 0.7rem; border-radius: 3px; border: 1px solid;
+  font-size: 0.72rem; font-weight: 500; cursor: pointer;
+  font-family: var(--font-b); transition: all 0.2s; margin-right: 0.3rem;
+}
+.action-btn.accept { background: rgba(42,157,92,0.08); border-color: rgba(42,157,92,0.3); color: var(--green); }
+.action-btn.accept:hover { background: var(--green); color: white; }
+.action-btn.cancel { background: rgba(192,57,43,0.08); border-color: rgba(192,57,43,0.25); color: var(--red); }
+.action-btn.cancel:hover { background: var(--red); color: white; }
+.action-btn.view { background: rgba(36,113,163,0.08); border-color: rgba(36,113,163,0.25); color: var(--blue); }
+.action-btn.view:hover { background: var(--blue); color: white; }
+
+/* PRODUCT PAGE */
+.products-admin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.prod-admin-card {
+  background: var(--white); border-radius: 6px; border: 1px solid var(--border);
+  overflow: hidden; transition: transform 0.2s;
+}
+.prod-admin-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(92,51,23,0.1); }
+.prod-visual {
+  height: 120px; display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+}
+.pv1 { background: linear-gradient(135deg, #1A0F06, #3D2010); }
+.pv2 { background: linear-gradient(135deg, #2C1A0E, #6B3F1A); }
+.pv3 { background: linear-gradient(135deg, #7A3B10, #C8872A); }
+.pv4 { background: linear-gradient(135deg, #3D2010, #5C3317); }
+
+.prod-admin-info { padding: 1.2rem; }
+.prod-admin-name { font-family: var(--font-d); font-size: 1rem; font-weight: 700; color: var(--brown-dark); margin-bottom: 0.3rem; }
+.prod-admin-price { font-size: 0.9rem; color: var(--amber); font-weight: 600; margin-bottom: 0.8rem; }
+.prod-admin-stock { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.prod-admin-stock span { font-size: 0.78rem; color: var(--text-light); }
+.prod-admin-stock strong { font-size: 0.85rem; color: var(--brown-dark); }
+.prod-actions { display: flex; gap: 0.5rem; }
+.prod-btn {
+  flex: 1; padding: 0.5rem; border-radius: 3px;
+  font-size: 0.75rem; font-weight: 500; cursor: pointer;
+  font-family: var(--font-b); text-align: center; border: 1px solid;
+  transition: all 0.2s;
+}
+.prod-btn.edit { background: var(--cream); border-color: var(--cream-dk); color: var(--text-mid); }
+.prod-btn.edit:hover { border-color: var(--amber); color: var(--amber); }
+.prod-btn.del { background: rgba(192,57,43,0.06); border-color: rgba(192,57,43,0.2); color: var(--red); }
+.prod-btn.del:hover { background: var(--red); color: white; }
+
+/* SETTINGS PAGE */
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.settings-card { background: var(--white); border-radius: 6px; border: 1px solid var(--border); }
+.settings-card-head {
+  padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 0.7rem;
+}
+.settings-card-head h3 { font-size: 0.9rem; font-weight: 600; color: var(--brown-dark); }
+.settings-card-head .sicon { font-size: 1.1rem; }
+.settings-body { padding: 1.5rem; }
+.setting-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.8rem 0; border-bottom: 1px solid rgba(237,224,196,0.5);
+}
+.setting-row:last-child { border-bottom: none; }
+.setting-label { font-size: 0.84rem; color: var(--text-dark); }
+.setting-sub { font-size: 0.72rem; color: var(--text-light); margin-top: 0.15rem; }
+
+/* Toggle switch */
+.toggle { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-slider {
+  position: absolute; inset: 0; background: var(--cream-dk);
+  border-radius: 22px; cursor: pointer; transition: 0.3s;
+}
+.toggle-slider::before {
+  content: ''; position: absolute;
+  height: 16px; width: 16px; left: 3px; bottom: 3px;
+  background: white; border-radius: 50%; transition: 0.3s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.toggle input:checked + .toggle-slider { background: var(--amber); }
+.toggle input:checked + .toggle-slider::before { transform: translateX(18px); }
+
+.settings-input {
+  width: 100%; padding: 0.6rem 0.8rem;
+  border: 1px solid var(--cream-dk); border-radius: 3px;
+  font-family: var(--font-b); font-size: 0.84rem; color: var(--text-dark);
+  background: var(--cream); outline: none; margin-top: 0.5rem;
+  transition: border-color 0.2s;
+}
+.settings-input:focus { border-color: var(--amber); }
+.save-btn {
+  margin-top: 1rem; padding: 0.65rem 1.5rem;
+  background: var(--brown-mid); color: var(--cream);
+  border: none; border-radius: 3px; cursor: pointer;
+  font-family: var(--font-b); font-size: 0.8rem; font-weight: 500;
+  transition: background 0.2s;
+}
+.save-btn:hover { background: var(--amber); }
+
+/* PASSWORD CHANGE */
+.pw-form { display: flex; flex-direction: column; gap: 0.8rem; }
+.pw-form input {
+  width: 100%; padding: 0.65rem 0.8rem;
+  border: 1px solid var(--cream-dk); border-radius: 3px;
+  font-family: var(--font-b); font-size: 0.84rem; color: var(--text-dark);
+  background: var(--cream); outline: none;
+  transition: border-color 0.2s;
+}
+.pw-form input:focus { border-color: var(--amber); }
+
+/* MODAL */
+.modal-ov {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(28,10,2,0.6); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center;
+}
+.modal-ov.open { display: flex; }
+.modal-box {
+  background: var(--white); border-radius: 8px;
+  padding: 2rem; max-width: 440px; width: 90%;
+  animation: popIn 0.25s ease both;
+}
+@keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-box h3 { font-family: var(--font-d); font-size: 1.2rem; color: var(--brown-dark); margin-bottom: 0.5rem; }
+.modal-box p { font-size: 0.84rem; color: var(--text-light); line-height: 1.6; margin-bottom: 1.5rem; }
+.modal-actions { display: flex; gap: 0.7rem; justify-content: flex-end; }
+.modal-btn {
+  padding: 0.6rem 1.2rem; border-radius: 3px; border: none;
+  font-family: var(--font-b); font-size: 0.82rem; font-weight: 500;
+  cursor: pointer; transition: all 0.2s;
+}
+.modal-btn.cancel { background: var(--cream); color: var(--text-mid); border: 1px solid var(--border); }
+.modal-btn.cancel:hover { border-color: var(--text-mid); }
+.modal-btn.confirm { background: var(--red); color: white; }
+.modal-btn.confirm:hover { background: #A93226; }
+.modal-btn.ok { background: var(--brown-mid); color: var(--cream); }
+.modal-btn.ok:hover { background: var(--amber); }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 300;
+  background: var(--brown-dark); color: var(--cream);
+  padding: 0.9rem 1.4rem; border-radius: 4px;
+  font-size: 0.84rem; display: flex; align-items: center; gap: 0.6rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  animation: toastIn 0.3s ease both;
+  border-left: 3px solid var(--amber);
+}
+@keyframes toastIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+.toast.out { animation: toastOut 0.3s ease forwards; }
+@keyframes toastOut { to { transform: translateX(120%); opacity: 0; } }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .login-art { display: none; }
+  .login-panel { width: 100%; padding: 2.5rem 1.5rem; }
+  .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .dash-grid { grid-template-columns: 1fr; }
+  .settings-grid { grid-template-columns: 1fr; }
+  .products-admin-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ LOGIN ═══════════ -->
+<div id="loginPage">
+  <!-- Art side -->
+  <div class="login-art">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="login-art-content">
+      <div class="login-art-icon">☕</div>
+      <h1>DAPUR<br><span>BREW</span></h1>
+      <p>Admin Control Center</p>
+      <div class="login-art-badges">
+        <div class="l-badge">📦 Kelola Pesanan</div>
+        <div class="l-badge">📊 Lihat Laporan</div>
+        <div class="l-badge">🛍️ Atur Produk</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form side -->
+  <div class="login-panel">
+    <div class="login-logo">
+      <div class="badge">🔐 Admin Only</div>
+      <h2>Selamat Datang</h2>
+      <p>Masuk ke panel admin DAPUR BREW</p>
+    </div>
+
+    <div class="login-hint">
+      <strong>Demo Login:</strong><br>
+      Username: <strong>admin</strong> &nbsp;|&nbsp; Password: <strong>dapurbrew123</strong>
+    </div>
+
+    <div class="error-msg" id="errorMsg">⚠️ Username atau password salah. Coba lagi.</div>
+
+    <div class="form-field">
+      <label>Username</label>
+      <div class="field-wrap">
+        <span class="field-icon">👤</span>
+        <input type="text" id="loginUser" placeholder="Masukkan username" autocomplete="username">
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label>Password</label>
+      <div class="field-wrap">
+        <span class="field-icon">🔒</span>
+        <input type="password" id="loginPass" placeholder="Masukkan password" autocomplete="current-password">
+        <button class="toggle-pw" onclick="togglePw()" id="toggleBtn" type="button">👁️</button>
+      </div>
+    </div>
+
+    <button class="btn-login" onclick="doLogin()" id="loginBtn">
+      Masuk ke Dashboard
+    </button>
+
+    <div class="login-footer">
+      <a href="dapur_brew_website.html">← Kembali ke Website</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ DASHBOARD ═══════════ -->
+<div id="dashboardPage">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="sidebar-logo">DAPUR<span>BREW</span></div>
+      <div class="sidebar-sub">Admin Panel v1.0</div>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar">👨‍💼</div>
+      <div>
+        <div class="user-name" id="sidebarUser">Admin</div>
+        <div class="user-role">Super Administrator</div>
+      </div>
+    </div>
+
+    <div class="sidebar-nav">
+      <div class="nav-section-title">Utama</div>
+      <div class="nav-item active" onclick="goPage('dashboard', this)">
+        <span class="nav-icon">📊</span> Dashboard
+      </div>
+      <div class="nav-item" onclick="goPage('orders', this)">
+        <span class="nav-icon">📦</span> Pesanan
+        <span class="nav-badge" id="newOrderBadge">3</span>
+      </div>
+      <div class="nav-item" onclick="goPage('products', this)">
+        <span class="nav-icon">☕</span> Produk
+      </div>
+
+      <div class="nav-section-title">Analitik</div>
+      <div class="nav-item" onclick="goPage('reports', this)">
+        <span class="nav-icon">📈</span> Laporan Penjualan
+      </div>
+
+      <div class="nav-section-title">Konfigurasi</div>
+      <div class="nav-item" onclick="goPage('settings', this)">
+        <span class="nav-icon">⚙️</span> Pengaturan
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="doLogout()">
+        <span>🚪</span> Keluar
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title">
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSubtitle">Selamat datang kembali, Admin 👋</p>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-date" id="currentDate"></span>
+        <div class="notif-btn" onclick="showToast('📬 3 pesanan baru menunggu konfirmasi!')">
+          🔔 <div class="notif-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="page-panel active" id="panel-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card s1">
+            <div class="stat-trend trend-up">↑ 12%</div>
+            <div class="stat-icon">💰</div>
+            <div class="stat-val" id="totalRevenue">Rp 0</div>
+            <div class="stat-label">Total Pendapatan Bulan Ini</div>
+          </div>
+          <div class="stat-card s2">
+            <div class="stat-trend trend-up">↑ 8%</div>
+            <div class="stat-icon">📦</div>
+            <div class="stat-val" id="totalOrders">0</div>
+            <div class="stat-label">Total Pesanan Bulan Ini</div>
+          </div>
+          <div class="stat-card s3">
+            <div class="stat-trend trend-up">↑ 5%</div>
+            <div class="stat-icon">🍶</div>
+            <div class="stat-val" id="totalBottles">0</div>
+            <div class="stat-label">Botol Terjual</div>
+          </div>
+          <div class="stat-card s4">
+            <div class="stat-trend trend-dn">↓ 2%</div>
+            <div class="stat-icon">⏳</div>
+            <div class="stat-val" id="pendingOrders">0</div>
+            <div class="stat-label">Pesanan Menunggu</div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <!-- Recent Orders -->
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <h3>📋 Pesanan Terbaru</h3>
+              <a class="view-all" onclick="goPage('orders', document.querySelector('[onclick*=orders]'))">Lihat Semua →</a>
+            </div>
+            <div class="dash-card-body" style="padding:0;">
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Pelanggan</th><th>Produk</th><th>Total</th><th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentOrdersBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Stock -->
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <h3>🏭 Stok Produk</h3>
+              <a class="view-all" onclick="goPage('products', document.querySelector('[onclick*=products]'))">Atur →</a>
+            </div>
+            <div class="dash-card-body" id="stockBody"></div>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="dash-card" style="margin-bottom:0">
+          <div class="dash-card-head">
+            <h3>📈 Penjualan 7 Hari Terakhir</h3>
+          </div>
+          <div class="dash-card-body">
+            <div class="chart-wrap">
+              <div class="chart-bars" id="chartBars"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ORDERS ── -->
+      <div class="page-panel" id="panel-orders">
+        <div class="page-toolbar">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Cari pesanan, nama, produk..." oninput="filterOrders(this.value)" id="orderSearch">
+          </div>
+          <div class="filter-tabs">
+            <div class="f-tab active" onclick="filterTab('Semua', this)">Semua</div>
+            <div class="f-tab" onclick="filterTab('Baru', this)">Baru</div>
+            <div class="f-tab" onclick="filterTab('Diproses', this)">Diproses</div>
+            <div class="f-tab" onclick="filterTab('Selesai', this)">Selesai</div>
+            <div class="f-tab" onclick="filterTab('Dibatalkan', this)">Dibatalkan</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="full-table">
+            <thead>
+              <tr>
+                <th>ID Pesanan</th><th>Pelanggan</th><th>Produk</th><th>Jumlah</th>
+                <th>Total</th><th>Tgl Pesan</th><th>Status</th><th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── PRODUCTS ── -->
+      <div class="page-panel" id="panel-products">
+        <div class="page-toolbar">
+          <h2 style="font-family:var(--font-d); font-size:1.2rem; color:var(--brown-dark);">Manajemen Produk</h2>
+          <button class="save-btn" style="margin:0" onclick="showToast('✅ Fitur tambah produk akan segera tersedia!')">+ Tambah Produk</button>
+        </div>
+        <div class="products-admin-grid" id="productsGrid"></div>
+      </div>
+
+      <!-- ── REPORTS ── -->
+      <div class="page-panel" id="panel-reports">
+        <div class="stats-grid" style="margin-bottom:1.5rem;">
+          <div class="stat-card s1">
+            <div class="stat-icon">💰</div>
+            <div class="stat-val">Rp 2.4jt</div>
+            <div class="stat-label">Pendapatan Total</div>
+          </div>
+          <div class="stat-card s2">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-val">4.9</div>
+            <div class="stat-label">Rating Rata-rata</div>
+          </div>
+          <div class="stat-card s3">
+            <div class="stat-icon">🔁</div>
+            <div class="stat-val">68%</div>
+            <div class="stat-label">Repeat Customer</div>
+          </div>
+          <div class="stat-card s4">
+            <div class="stat-icon">📦</div>
+            <div class="stat-val">112</div>
+            <div class="stat-label">Total Botol Terjual</div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-head"><h3>📊 Produk Terlaris</h3></div>
+          <div class="dash-card-body">
+            <table class="full-table">
+              <thead><tr><th>Produk</th><th>Terjual</th><th>Pendapatan</th><th>% Share</th></tr></thead>
+              <tbody>
+                <tr><td>☕ Cold Brew Susu Segar</td><td>48 botol</td><td>Rp 1.056.000</td><td><div style="display:flex;align-items:center;gap:.5rem"><div style="flex:1;height:6px;background:var(--cream-dk);border-radius:10px;overflow:hidden"><div style="width:43%;height:100%;background:var(--amber);border-radius:10px"></div></div>43%</div></td></tr>
+                <tr><td>🍯 Kopi Gula Aren</td><td>35 botol</td><td>Rp 875.000</td><td><div style="display:flex;align-items:center;gap:.5rem"><div style="flex:1;height:6px;background:var(--cream-dk);border-radius:10px;overflow:hidden"><div style="width:31%;height:100%;background:var(--amber);border-radius:10px"></div></div>31%</div></td></tr>
+                <tr><td>☕ Cold Brew Original</td><td>29 botol</td><td>Rp 522.000</td><td><div style="display:flex;align-items:center;gap:.5rem"><div style="flex:1;height:6px;background:var(--cream-dk);border-radius:10px;overflow:hidden"><div style="width:26%;height:100%;background:var(--amber);border-radius:10px"></div></div>26%</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SETTINGS ── -->
+      <div class="page-panel" id="panel-settings">
+        <div class="settings-grid">
+          <!-- Store info -->
+          <div class="settings-card">
+            <div class="settings-card-head"><span class="sicon">🏪</span><h3>Informasi Toko</h3></div>
+            <div class="settings-body">
+              <label style="font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-mid)">Nama Toko</label>
+              <input class="settings-input" value="DAPUR BREW">
+              <label style="font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-mid);display:block;margin-top:1rem;">Nomor WhatsApp</label>
+              <input class="settings-input" value="+62 812-3456-7890">
+              <label style="font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-mid);display:block;margin-top:1rem;">Alamat</label>
+              <input class="settings-input" value="Soreang, Jawa Barat">
+              <button class="save-btn" onclick="showToast('✅ Informasi toko berhasil disimpan!')">Simpan Perubahan</button>
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <div class="settings-card">
+            <div class="settings-card-head"><span class="sicon">🔔</span><h3>Notifikasi</h3></div>
+            <div class="settings-body">
+              <div class="setting-row">
+                <div><div class="setting-label">Pesanan Masuk</div><div class="setting-sub">Notif setiap ada pesanan baru</div></div>
+                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+              </div>
+              <div class="setting-row">
+                <div><div class="setting-label">Stok Menipis</div><div class="setting-sub">Alert jika stok &lt; 10 botol</div></div>
+                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+              </div>
+              <div class="setting-row">
+                <div><div class="setting-label">Laporan Harian</div><div class="setting-sub">Ringkasan penjualan via WA</div></div>
+                <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+              </div>
+              <div class="setting-row">
+                <div><div class="setting-label">Review Pelanggan</div><div class="setting-sub">Notif setiap ada ulasan baru</div></div>
+                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="settings-card">
+            <div class="settings-card-head"><span class="sicon">🔐</span><h3>Ubah Password Admin</h3></div>
+            <div class="settings-body">
+              <div class="pw-form">
+                <input type="password" placeholder="Password saat ini" id="pwCurrent">
+                <input type="password" placeholder="Password baru" id="pwNew">
+                <input type="password" placeholder="Konfirmasi password baru" id="pwConfirm">
+                <button class="save-btn" style="width:100%;text-align:center" onclick="changePassword()">Ganti Password</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Delivery -->
+          <div class="settings-card">
+            <div class="settings-card-head"><span class="sicon">🚚</span><h3>Pengiriman</h3></div>
+            <div class="settings-body">
+              <div class="setting-row">
+                <div><div class="setting-label">COD (Bayar di Tempat)</div><div class="setting-sub">Aktifkan untuk area Soreang</div></div>
+                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+              </div>
+              <div class="setting-row">
+                <div><div class="setting-label">Gratis Ongkir</div><div class="setting-sub">Min. order Rp 100.000</div></div>
+                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+              </div>
+              <div class="setting-row">
+                <div><div class="setting-label">Pengiriman Same Day</div><div class="setting-sub">Order sebelum jam 10:00</div></div>
+                <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+              </div>
+              <button class="save-btn" onclick="showToast('✅ Pengaturan pengiriman disimpan!')">Simpan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /dashboardPage -->
+
+<!-- MODAL -->
+<div class="modal-ov" id="modalOv">
+  <div class="modal-box">
+    <h3 id="modalTitle">Konfirmasi</h3>
+    <p id="modalBody">Apakah kamu yakin?</p>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal()">Batal</button>
+      <button class="modal-btn confirm" id="modalConfirmBtn">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════
+   DATA
+═══════════════════════════════ */
+const ADMIN_CREDS = { username: 'admin', password: 'dapurbrew123' };
+
+const orders = [
+  { id:'#DB001', name:'Rani Kusuma',    product:'Cold Brew Susu Segar', qty:2, total:44000,  date:'09/05/2026', status:'Baru' },
+  { id:'#DB002', name:'Budi Santoso',   product:'Kopi Gula Aren',       qty:3, total:75000,  date:'09/05/2026', status:'Baru' },
+  { id:'#DB003', name:'Siti Fatimah',   product:'Hampers Box',          qty:1, total:135000, date:'08/05/2026', status:'Baru' },
+  { id:'#DB004', name:'Dedi Mulyana',   product:'Cold Brew Original',   qty:4, total:72000,  date:'08/05/2026', status:'Diproses' },
+  { id:'#DB005', name:'Yuni Astari',    product:'Paket Trio',           qty:2, total:120000, date:'07/05/2026', status:'Diproses' },
+  { id:'#DB006', name:'Aldi Firmansyah',product:'Cold Brew Susu Segar', qty:1, total:22000,  date:'07/05/2026', status:'Selesai' },
+  { id:'#DB007', name:'Nanda Pratiwi',  product:'Kopi Gula Aren',       qty:2, total:50000,  date:'06/05/2026', status:'Selesai' },
+  { id:'#DB008', name:'Rizky Perdana',  product:'Cold Brew Original',   qty:5, total:90000,  date:'06/05/2026', status:'Dibatalkan' },
+  { id:'#DB009', name:'Mega Wulandari', product:'Paket Trio',           qty:1, total:60000,  date:'05/05/2026', status:'Selesai' },
+  { id:'#DB010', name:'Faisal Amir',    product:'Hampers Box',          qty:2, total:270000, date:'05/05/2026', status:'Selesai' },
+];
+
+const products = [
+  { emoji:'☕', cls:'pv1', name:'Cold Brew Original',   price:'Rp 18.000', stock:45 },
+  { emoji:'🥛', cls:'pv2', name:'Cold Brew Susu Segar', price:'Rp 22.000', stock:32 },
+  { emoji:'🍯', cls:'pv3', name:'Kopi Gula Aren',       price:'Rp 25.000', stock:18 },
+  { emoji:'🎁', cls:'pv4', name:'Hampers Box (6 btl)',  price:'Rp 135.000', stock:8 },
+];
+
+const chartData = [
+  { day:'Sen', val:85 }, { day:'Sel', val:120 }, { day:'Rab', val:96 },
+  { day:'Kam', val:145 }, { day:'Jum', val:168 }, { day:'Sab', val:210 },
+  { day:'Min', val:132 },
+];
+
+let currentFilter = 'Semua';
+let ordersData = [...orders];
+
+/* ═══════════════════════════════
+   AUTH
+═══════════════════════════════ */
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const btn = document.getElementById('loginBtn');
+  const err = document.getElementById('errorMsg');
+
+  if (!u || !p) { showError('Isi username dan password dulu ya!'); return; }
+
+  btn.innerHTML = '<span class="spinner"></span> Memverifikasi...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    if (u === ADMIN_CREDS.username && p === ADMIN_CREDS.password) {
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('dashboardPage').style.display = 'block';
+      document.getElementById('sidebarUser').textContent = u;
+      initDashboard();
+    } else {
+      showError('Username atau password salah. Coba lagi.');
+      btn.innerHTML = 'Masuk ke Dashboard';
+      btn.disabled = false;
+    }
+  }, 900);
+}
+
+function showError(msg) {
+  const err = document.getElementById('errorMsg');
+  err.textContent = '⚠️ ' + msg;
+  err.classList.add('show');
+  setTimeout(() => err.classList.remove('show'), 3000);
+}
+
+function togglePw() {
+  const inp = document.getElementById('loginPass');
+  const btn = document.getElementById('toggleBtn');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  btn.textContent = inp.type === 'password' ? '👁️' : '🙈';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('loginPage').style.display !== 'none') doLogin();
+});
+
+function doLogout() {
+  openConfirmModal('Keluar dari Admin?', 'Kamu akan dikembalikan ke halaman login. Data yang belum disimpan akan hilang.', () => {
+    document.getElementById('dashboardPage').style.display = 'none';
+    document.getElementById('loginPage').style.display = 'flex';
+    document.getElementById('loginUser').value = '';
+    document.getElementById('loginPass').value = '';
+    document.getElementById('loginBtn').innerHTML = 'Masuk ke Dashboard';
+    document.getElementById('loginBtn').disabled = false;
+  }, '🚪 Ya, Keluar');
+}
+
+/* ═══════════════════════════════
+   NAVIGATION
+═══════════════════════════════ */
+function goPage(page, el) {
+  document.querySelectorAll('.page-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  document.getElementById('panel-' + page).classList.add('active');
+  if (el) el.classList.add('active');
+
+  const titles = {
+    dashboard: ['Dashboard', 'Ringkasan aktivitas DAPUR BREW hari ini'],
+    orders:    ['Manajemen Pesanan', 'Kelola semua pesanan masuk'],
+    products:  ['Manajemen Produk', 'Atur stok dan detail produk'],
+    reports:   ['Laporan Penjualan', 'Analitik dan performa penjualan'],
+    settings:  ['Pengaturan', 'Konfigurasi admin dan toko'],
+  };
+  document.getElementById('pageTitle').textContent = titles[page][0];
+  document.getElementById('pageSubtitle').textContent = titles[page][1];
+}
+
+/* ═══════════════════════════════
+   INIT DASHBOARD
+═══════════════════════════════ */
+function initDashboard() {
+  // Date
+  const now = new Date();
+  document.getElementById('currentDate').textContent = now.toLocaleDateString('id-ID', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+  // Stats
+  const totalRev = ordersData.filter(o => o.status === 'Selesai').reduce((a,o) => a + o.total, 0);
+  const totalOrd = ordersData.length;
+  const totalBtl = ordersData.filter(o => o.status === 'Selesai').reduce((a,o) => a + o.qty, 0);
+  const pending  = ordersData.filter(o => o.status === 'Baru').length;
+
+  animateNum('totalRevenue', totalRev, 'Rp ', 0, true);
+  animateNum('totalOrders',  totalOrd);
+  animateNum('totalBottles', totalBtl);
+  animateNum('pendingOrders', pending);
+  document.getElementById('newOrderBadge').textContent = pending;
+
+  // Recent orders (5)
+  const tbody = document.getElementById('recentOrdersBody');
+  tbody.innerHTML = ordersData.slice(0,5).map(o => `
+    <tr>
+      <td><strong>${o.id}</strong></td>
+      <td>${o.name}</td>
+      <td>${o.product}</td>
+      <td>Rp ${o.total.toLocaleString('id-ID')}</td>
+      <td><span class="status-pill ${statusClass(o.status)}">${o.status}</span></td>
+    </tr>
+  `).join('');
+
+  // Stock
+  const maxStock = Math.max(...products.map(p => p.stock));
+  document.getElementById('stockBody').innerHTML = products.map(p => {
+    const pct = Math.round(p.stock / maxStock * 100);
+    const col = p.stock < 15 ? '#C0392B' : p.stock < 25 ? '#E8A84A' : '#2A9D5C';
+    return `
+      <div class="stock-item">
+        <div class="stock-emoji">${p.emoji}</div>
+        <div class="stock-info">
+          <div class="stock-name">${p.name}</div>
+          <div class="stock-bar-wrap"><div class="stock-bar" style="width:${pct}%;background:${col}"></div></div>
+        </div>
+        <div class="stock-count" style="color:${col}">${p.stock} btl</div>
+      </div>
+    `;
+  }).join('');
+
+  // Chart
+  const maxVal = Math.max(...chartData.map(c => c.val));
+  document.getElementById('chartBars').innerHTML = chartData.map(c => {
+    const h = Math.round(c.val / maxVal * 120);
+    return `
+      <div class="bar-col">
+        <div class="bar-fill" style="height:${h}px" data-val="Rp ${(c.val * 1000).toLocaleString('id-ID')}"></div>
+        <div class="bar-label">${c.day}</div>
+      </div>
+    `;
+  }).join('');
+
+  // Orders table
+  renderOrdersTable(ordersData);
+
+  // Products grid
+  document.getElementById('productsGrid').innerHTML = products.map((p,i) => `
+    <div class="prod-admin-card">
+      <div class="prod-visual ${p.cls}">${p.emoji}</div>
+      <div class="prod-admin-info">
+        <div class="prod-admin-name">${p.name}</div>
+        <div class="prod-admin-price">${p.price} / botol</div>
+        <div class="prod-admin-stock">
+          <span>Stok tersedia</span>
+          <strong style="color:${p.stock < 15 ? 'var(--red)' : 'var(--green)'}">${p.stock} botol</strong>
+        </div>
+        <div class="prod-actions">
+          <button class="prod-btn edit" onclick="showToast('✏️ Edit produk: ${p.name}')">✏️ Edit</button>
+          <button class="prod-btn del" onclick="confirmDelete('${p.name}')">🗑️</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ═══════════════════════════════
+   ORDERS
+═══════════════════════════════ */
+function statusClass(s) {
+  return { 'Baru':'s-new', 'Diproses':'s-process', 'Selesai':'s-done', 'Dibatalkan':'s-cancel' }[s] || '';
+}
+
+function renderOrdersTable(data) {
+  document.getElementById('ordersTableBody').innerHTML = data.map(o => `
+    <tr data-id="${o.id}" data-status="${o.status}">
+      <td><strong>${o.id}</strong></td>
+      <td>${o.name}</td>
+      <td>${o.product}</td>
+      <td style="text-align:center">${o.qty}</td>
+      <td><strong>Rp ${o.total.toLocaleString('id-ID')}</strong></td>
+      <td>${o.date}</td>
+      <td><span class="status-pill ${statusClass(o.status)}">${o.status}</span></td>
+      <td>
+        ${o.status === 'Baru' ? `
+          <button class="action-btn accept" onclick="updateStatus('${o.id}','Diproses')">✅ Terima</button>
+          <button class="action-btn cancel" onclick="updateStatus('${o.id}','Dibatalkan')">❌ Tolak</button>
+        ` : o.status === 'Diproses' ? `
+          <button class="action-btn accept" onclick="updateStatus('${o.id}','Selesai')">🚚 Selesai</button>
+        ` : `
+          <button class="action-btn view" onclick="showToast('📋 Detail pesanan ${o.id}')">👁️ Detail</button>
+        `}
+      </td>
+    </tr>
+  `).join('');
+}
+
+function filterOrders(q) {
+  const q2 = q.toLowerCase();
+  let filtered = ordersData.filter(o =>
+    o.id.toLowerCase().includes(q2) ||
+    o.name.toLowerCase().includes(q2) ||
+    o.product.toLowerCase().includes(q2)
+  );
+  if (currentFilter !== 'Semua') filtered = filtered.filter(o => o.status === currentFilter);
+  renderOrdersTable(filtered);
+}
+
+function filterTab(status, el) {
+  currentFilter = status;
+  document.querySelectorAll('.f-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const q = document.getElementById('orderSearch').value;
+  filterOrders(q);
+}
+
+function updateStatus(id, newStatus) {
+  const order = ordersData.find(o => o.id === id);
+  if (!order) return;
+  const label = newStatus === 'Diproses' ? 'menerima' : newStatus === 'Selesai' ? 'menyelesaikan' : 'membatalkan';
+  openConfirmModal(
+    `${label.charAt(0).toUpperCase()+label.slice(1)} Pesanan?`,
+    `Kamu akan ${label} pesanan <strong>${id}</strong> dari <strong>${order.name}</strong>. Aksi ini tidak bisa dibatalkan.`,
+    () => {
+      order.status = newStatus;
+      renderOrdersTable(ordersData);
+      // update badge
+      const pending = ordersData.filter(o => o.status === 'Baru').length;
+      document.getElementById('newOrderBadge').textContent = pending;
+      document.getElementById('pendingOrders').textContent = pending;
+      showToast(`✅ Pesanan ${id} berhasil di-update ke "${newStatus}"`);
+    }
+  );
+}
+
+/* ═══════════════════════════════
+   HELPERS
+═══════════════════════════════ */
+function animateNum(id, target, prefix = '', suffix = 0, currency = false) {
+  const el = document.getElementById(id);
+  let current = 0;
+  const step = Math.ceil(target / 40);
+  const iv = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = prefix + (currency ? 'Rp ' + current.toLocaleString('id-ID') : current);
+    if (current >= target) clearInterval(iv);
+  }, 30);
+}
+
+function showToast(msg, dur = 3000) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, dur);
+}
+
+let _modalCb = null;
+function openConfirmModal(title, body, cb, confirmLabel = 'Ya, Lanjutkan') {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = body;
+  const btn = document.getElementById('modalConfirmBtn');
+  btn.textContent = confirmLabel;
+  btn.onclick = () => { closeModal(); cb && cb(); };
+  document.getElementById('modalOv').classList.add('open');
+}
+function closeModal() { document.getElementById('modalOv').classList.remove('open'); }
+document.getElementById('modalOv').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+
+function confirmDelete(name) {
+  openConfirmModal('Hapus Produk?', `Kamu akan menghapus produk <strong>${name}</strong>. Aksi ini permanen dan tidak bisa diurungkan.`, () => {
+    showToast(`🗑️ Produk "${name}" berhasil dihapus`);
+  }, '🗑️ Ya, Hapus');
+  document.getElementById('modalConfirmBtn').className = 'modal-btn confirm';
+}
+
+function changePassword() {
+  const cur  = document.getElementById('pwCurrent').value;
+  const nw   = document.getElementById('pwNew').value;
+  const conf = document.getElementById('pwConfirm').value;
+  if (!cur || !nw || !conf) { showToast('⚠️ Isi semua field password!'); return; }
+  if (cur !== ADMIN_CREDS.password) { showToast('⚠️ Password saat ini salah!'); return; }
+  if (nw !== conf) { showToast('⚠️ Konfirmasi password tidak cocok!'); return; }
+  if (nw.length < 6) { showToast('⚠️ Password minimal 6 karakter!'); return; }
+  ADMIN_CREDS.password = nw;
+  document.getElementById('pwCurrent').value = '';
+  document.getElementById('pwNew').value = '';
+  document.getElementById('pwConfirm').value = '';
+  showToast('✅ Password berhasil diubah! Gunakan password baru saat login.');
+}
+</script>
+</body>
+</html>
